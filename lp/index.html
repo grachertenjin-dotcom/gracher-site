@@ -428,6 +428,8 @@ footer a{text-decoration:none}
   .cases,.choose{grid-template-columns:1fr}
   .choose article.pick{order:-1}
 }
+/* 数字の高さをそろえる（Cormorant Garamondは初期設定で数字の高さが不ぞろい） */
+html{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
 /* 最初の画面：料金と予約ボタン（2026-11-30追加） */
 .quick{display:block;border:1px solid var(--line);background:var(--paper)}
 .quick-h{margin:0;padding:.55rem .9rem;font-size:.78rem;letter-spacing:.08em;color:var(--muted);border-bottom:1px solid var(--line)}
