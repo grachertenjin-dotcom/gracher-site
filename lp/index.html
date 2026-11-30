@@ -428,6 +428,27 @@ footer a{text-decoration:none}
   .cases,.choose{grid-template-columns:1fr}
   .choose article.pick{order:-1}
 }
+/* 最初の画面：料金と予約ボタン（2026-11-30追加） */
+.quick{display:block;border:1px solid var(--line);background:var(--paper)}
+.quick-h{margin:0;padding:.55rem .9rem;font-size:.78rem;letter-spacing:.08em;color:var(--muted);border-bottom:1px solid var(--line)}
+.quick-h small{font-size:.9em}
+.q-row{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:.8rem;padding:.7rem .9rem;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line);min-height:56px}
+.q-row:hover{background:var(--pale)}
+.q-row.pick{background:var(--pale)}
+.q-name{font-size:.92rem;font-weight:500;line-height:1.4}
+.q-name em{display:block;font-style:normal;font-size:.68rem;letter-spacing:.1em;color:var(--accent)}
+.q-pr{font-family:var(--latin);font-weight:500;font-size:1.35rem;line-height:1;white-space:nowrap;text-align:right}
+.q-pr small{display:block;font-family:var(--body);font-size:.62rem;color:var(--muted);letter-spacing:.04em;margin-top:.15rem}
+.q-go{font-size:.74rem;letter-spacing:.06em;white-space:nowrap;background:var(--deep);color:var(--onDeep);padding:.5rem .7rem}
+.q-go .arr{font-family:var(--latin)}
+.q-note{margin:0;padding:.55rem .9rem;font-size:.68rem;color:var(--muted);line-height:1.6}
+.q-more{display:block;text-align:center;padding:.7rem;font-size:.82rem;letter-spacing:.08em;color:var(--accent);text-decoration:none;border-top:1px solid var(--line)}
+@media (max-width:860px){
+  .lp-hero-body .cta.quick{order:2}
+  .q-row{padding:.6rem .75rem;gap:.6rem}
+  .q-name{font-size:.86rem}
+  .q-pr{font-size:1.2rem}
+}
 </style>
 </head>
 <body>
@@ -456,8 +477,25 @@ footer a{text-decoration:none}
           <li><b>HBL</b><span>公認講師が在籍</span></li>
           <li><b>5<small>min</small></b><span>赤坂駅から徒歩</span></li>
         </ul>
-        <div class="cta">
-          <a class="btn solid big" href="#choose">メニューを選んで予約する <span class="arr">↓</span></a>
+        <div class="cta quick" aria-label="はじめての方の料金と予約">
+          <p class="quick-h">はじめての方の料金<small>（税込）</small></p>
+          <a class="q-row pick" href="https://beauty.hotpepper.jp/CSP/kr/reserve/?storeId=H000666628&amp;couponId=CP00000013838297&amp;add=0">
+            <span class="q-name"><em>迷ったらこれ</em>HBL ＋ まつげパーマ</span>
+            <span class="q-pr">¥8,800<small>平日</small></span>
+            <span class="q-go">空きを見る <span class="arr">→</span></span>
+          </a>
+          <a class="q-row" href="https://beauty.hotpepper.jp/CSP/kr/reserve/?storeId=H000666628&amp;couponId=CP00000012942902&amp;add=0">
+            <span class="q-name">HBL（眉）</span>
+            <span class="q-pr">¥3,900<small>平日</small></span>
+            <span class="q-go">空きを見る <span class="arr">→</span></span>
+          </a>
+          <a class="q-row" href="https://beauty.hotpepper.jp/CSP/kr/reserve/?storeId=H000666628&amp;couponId=CP00000012839500&amp;add=0">
+            <span class="q-name">まつげパーマ（上）</span>
+            <span class="q-pr">¥4,980</span>
+            <span class="q-go">空きを見る <span class="arr">→</span></span>
+          </a>
+          <p class="q-note">HBLの¥3,900はInstagramのフォローが条件です。HBL＋まつげパーマの土日祝は¥10,000です。押すとホットペッパービューティーの予約画面に移ります。</p>
+          <a class="q-more" href="#choose">メニューの説明を見てから選ぶ <span class="arr">↓</span></a>
         </div>
         <p class="note">口コミの数値は2026年11月時点です。</p>
       </div>
