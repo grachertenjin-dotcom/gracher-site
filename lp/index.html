@@ -36,7 +36,15 @@ document.addEventListener('click',function(e){
   if(window.fbq){ if(ev==='reserve_click') fbq('track','Lead',{content_name:'hotpepper'}); else if(ev==='line_click') fbq('track','Contact'); }
 },true);
 </script>
-<style>html{-webkit-text-size-adjust:100%}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>html{-webkit-text-size-adjust:100%}img{max-width:100%}[hidden]{display:none!important}/* 最初の画面をビフォーアフター＋「メニューを選んで予約する↓」に戻し、料金の表はすぐ下へ（2026-12-04） */
+.ba-hero .ba-wrap{position:relative}
+.lp-hero-photo.ba-hero img{aspect-ratio:1208/401!important;object-fit:cover;object-position:50% 50%!important}
+.ba-hero .ba-wrap span{position:absolute;top:.45rem;font-family:var(--latin);font-style:italic;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.55);font-size:.95rem;letter-spacing:.04em}
+.ba-hero .ba-wrap .l{left:.7rem}.ba-hero .ba-wrap .r{left:calc(50% + .7rem)}
+.lp-price{padding-top:0!important;padding-bottom:clamp(2.4rem,6vw,4rem)!important}
+.lp-price .quick{max-width:640px;margin-inline:auto}
+#price{scroll-margin-top:84px}
+</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
@@ -471,7 +479,7 @@ html{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
         <p class="kicker">EYEBROW &amp; EYELASH — TENJIN DAIMYO</p>
         <h1>すっぴんでも、<br>整って見える<span class="nw">眉とまつげへ。</span></h1>
       </div>
-      <figure class="lp-hero-photo"><img src="/img/case-hbl-lash-1.jpg" alt="眉とまつげを一緒に整えた仕上がり例" width="1481" height="1106" fetchpriority="high"><figcaption>HBL ＋ まつげパーマ ※仕上がりには個人差があります</figcaption></figure>
+      <figure class="lp-hero-photo ba-hero"><div class="ba-wrap"><img src="/img/lp-set-ba.jpg" alt="HBLとまつげパーマの施術前と施術後の比較" width="1208" height="401" fetchpriority="high"><span class="l">Before</span><span class="r">After</span></div><figcaption>HBL ＋ まつげパーマ ※仕上がりには個人差があります</figcaption></figure>
       <div class="lp-hero-body">
         <p class="sub">似合う眉の形が分からない、毎朝描くのに時間がかかる。そんな方のための、福岡・天神大名の眉毛とまつげのサロン Gracher です。HBL公認講師が在籍し、施術の前にお客様と一緒に形を決めて、鏡で確かめながら仕上げます。</p>
         <ul class="trust">
@@ -479,28 +487,36 @@ html{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
           <li><b>HBL</b><span>公認講師が在籍</span></li>
           <li><b>5<small>min</small></b><span>赤坂駅から徒歩</span></li>
         </ul>
-        <div class="cta quick" aria-label="はじめての方の料金と予約">
-          <p class="quick-h">はじめての方の料金<small>（税込）</small></p>
-          <a class="q-row pick" href="https://beauty.hotpepper.jp/CSP/kr/reserve/?storeId=H000666628&amp;couponId=CP00000009474022&amp;add=0">
-            <span class="q-name"><em>迷ったらこれ</em>HBL ＋ まつげパーマ</span>
-            <span class="q-pr">¥9,000<small>平日</small></span>
-            <span class="q-go">空きを見る <span class="arr">→</span></span>
-          </a>
-          <a class="q-row" href="https://beauty.hotpepper.jp/CSP/kr/reserve/?storeId=H000666628&amp;couponId=CP00000009259504&amp;add=0&amp;staffId=W001502041">
-            <span class="q-name">HBL（眉）</span>
-            <span class="q-pr">¥3,900<small>平日</small></span>
-            <span class="q-go">空きを見る <span class="arr">→</span></span>
-          </a>
-          <a class="q-row" href="https://beauty.hotpepper.jp/CSP/kr/reserve/?storeId=H000666628&amp;couponId=CP00000013386557&amp;add=0&amp;staffId=W001502041">
-            <span class="q-name">まつげパーマ（上）</span>
-            <span class="q-pr">¥5,500</span>
-            <span class="q-go">空きを見る <span class="arr">→</span></span>
-          </a>
-          <p class="q-note">HBLの¥3,900はInstagramのフォローが条件です。HBL＋まつげパーマの土日祝は¥10,900です。押すとホットペッパービューティーの予約画面に移ります。</p>
-          <a class="q-more" href="#choose">メニューの説明を見てから選ぶ <span class="arr">↓</span></a>
+        <div class="cta">
+          <a class="btn solid big" href="#price">メニューを選んで予約する <span class="arr">↓</span></a>
         </div>
         <p class="note">口コミの数値は2026年11月時点です。</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="lp-price" id="price">
+  <div class="wrap narrow">
+    <div class="cta quick" aria-label="はじめての方の料金と予約">
+      <p class="quick-h">はじめての方の料金<small>（税込）</small></p>
+      <a class="q-row pick" href="https://beauty.hotpepper.jp/CSP/kr/reserve/?storeId=H000666628&amp;couponId=CP00000009474022&amp;add=0">
+        <span class="q-name"><em>迷ったらこれ</em>HBL ＋ まつげパーマ</span>
+        <span class="q-pr">¥9,000<small>平日</small></span>
+        <span class="q-go">空きを見る <span class="arr">→</span></span>
+      </a>
+      <a class="q-row" href="https://beauty.hotpepper.jp/CSP/kr/reserve/?storeId=H000666628&amp;couponId=CP00000009259504&amp;add=0">
+        <span class="q-name">HBL（眉）</span>
+        <span class="q-pr">¥3,900<small>平日</small></span>
+        <span class="q-go">空きを見る <span class="arr">→</span></span>
+      </a>
+      <a class="q-row" href="https://beauty.hotpepper.jp/CSP/kr/reserve/?storeId=H000666628&amp;couponId=CP00000013386557&amp;add=0">
+        <span class="q-name">まつげパーマ（上）</span>
+        <span class="q-pr">¥5,500</span>
+        <span class="q-go">空きを見る <span class="arr">→</span></span>
+      </a>
+      <p class="q-note">HBLの¥3,900はInstagramのフォローが条件です。HBL＋まつげパーマの土日祝は¥10,900です。押すとホットペッパービューティーの予約画面に移ります。</p>
+      <a class="q-more" href="#choose">メニューの説明を見てから選ぶ <span class="arr">↓</span></a>
     </div>
   </div>
 </section>
